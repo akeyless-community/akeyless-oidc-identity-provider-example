@@ -9,8 +9,13 @@ import { AuthProvider } from 'react-oauth2-code-pkce';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
-//create random string
-const randomString = Math.random().toString(36).substring(2, 15);
+// Generate a cryptographically random state value
+const generateState = () => {
+    const bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+};
+const randomString = generateState();
 
 // retrieve the current url
 const currentHost = window.location.host;
